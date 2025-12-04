@@ -1,0 +1,154 @@
+@baseUrl = http://localhost:5256
+@token =  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZTRiODNhOC05YzZhLTQzNjItYmY1My0yOGJmNmRhM2E5MzQiLCJlbWFpbCI6IkFtbWFyLmRvZUBleGFtcGxlLmNvbSIsImp0aSI6IjgzODBjNTY4LTJiMmMtNDk3Ni04M2U4LTU0MGY4OWI1NDI1ZCIsImh0dHA6Ly9zY2hlbWFzLnhtbHNvYXAub3JnL3dzLzIwMDUvMDUvaWRlbnRpdHkvY2xhaW1zL25hbWVpZGVudGlmaWVyIjoiY2U0YjgzYTgtOWM2YS00MzYyLWJmNTMtMjhiZjZkYTNhOTM0IiwiZmlyc3ROYW1lIjoiQW1tYXIiLCJsYXN0TmFtZSI6IkRvZSIsImV4cCI6MTc2NDgyNTM0NCwiaXNzIjoiVGFza0Zsb3ciLCJhdWQiOiJUYXNrRmxvd1VzZXJzIn0.X6sv5Z2IXBoG8s3XwjZPuS9ZZ6o1CoaETp0CBnmTfwo
+
+### ========================================
+### AUTH ENDPOINTS
+### ========================================
+
+### Register a new user
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "Ammar.doe@example.com",
+  "password": "Password123",
+  "firstName": "Ammar",
+  "lastName": "Doe"
+}
+
+### Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "Ammar.doe@example.com",
+  "password": "Password123"
+}
+
+### Get current user profile (requires auth)
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### ========================================
+### PROJECT ENDPOINTS
+### ========================================
+
+### Get all projects
+GET {{baseUrl}}/api/projects
+Authorization: Bearer {{token}}
+
+### Get project by ID
+GET {{baseUrl}}/api/projects/1
+Authorization: Bearer {{token}}
+
+### Create a new project
+POST {{baseUrl}}/api/projects
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "My First Project",
+  "description": "This is a sample project for task management"
+}
+
+### Update a project
+PUT {{baseUrl}}/api/projects/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Project Name",
+  "description": "Updated description"
+}
+
+### Delete a project
+DELETE {{baseUrl}}/api/projects/1
+Authorization: Bearer {{token}}
+
+### ========================================
+### TASK ENDPOINTS
+### ========================================
+
+### Get all tasks (with pagination)
+GET {{baseUrl}}/api/tasks?page=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Get tasks with filters
+# Filter by project
+GET {{baseUrl}}/api/tasks?projectId=1
+Authorization: Bearer {{token}}
+
+### Filter by status (0=ToDo, 1=InProgress, 2=Done)
+GET {{baseUrl}}/api/tasks?status=0
+Authorization: Bearer {{token}}
+
+### Filter by priority (0=Low, 1=Medium, 2=High, 3=Critical)
+GET {{baseUrl}}/api/tasks?priority=2
+Authorization: Bearer {{token}}
+
+### Filter by deadline range
+GET {{baseUrl}}/api/tasks?deadlineFrom=2024-01-01&deadlineTo=2024-12-31
+Authorization: Bearer {{token}}
+
+### Search tasks
+GET {{baseUrl}}/api/tasks?searchTerm=important
+Authorization: Bearer {{token}}
+
+### Filter overdue tasks
+GET {{baseUrl}}/api/tasks?isOverdue=true
+Authorization: Bearer {{token}}
+
+### Sort tasks (sortBy: Title, Status, Priority, Deadline, CreatedAt, UpdatedAt)
+GET {{baseUrl}}/api/tasks?sortBy=priority&sortDescending=true
+Authorization: Bearer {{token}}
+
+### Combined filters with sorting and pagination
+GET {{baseUrl}}/api/tasks?projectId=1&status=0&priority=2&sortBy=deadline&sortDescending=false&page=1&pageSize=5
+Authorization: Bearer {{token}}
+
+### Get task by ID
+GET {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
+
+### Create a new task
+POST {{baseUrl}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Complete API documentation",
+  "description": "Write comprehensive documentation for all API endpoints",
+  "priority": 2,
+  "deadline": "2024-12-31T23:59:59Z",
+  "projectId": 1
+}
+
+### Update a task (including status workflow)
+PUT {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Complete API documentation",
+  "description": "Write comprehensive documentation for all API endpoints",
+  "status": 1,
+  "priority": 2,
+  "deadline": "2024-12-31T23:59:59Z"
+}
+
+### Mark task as done
+PUT {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Complete API documentation",
+  "description": "Documentation completed!",
+  "status": 2,
+  "priority": 2,
+  "deadline": "2024-12-31T23:59:59Z"
+}
+
+### Delete a task
+DELETE {{baseUrl}}/api/tasks/1
+Authorization: Bearer {{token}}
